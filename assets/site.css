@@ -1,0 +1,17 @@
+/* link.c2coder.eu only. The shared look is in assets/c2/c2.css (copied from Codes/tools/c2style). */
+.about { width: 100%; max-width: 900px; }
+.about .btns { margin: 20px 0 24px; }
+.draw svg { max-width: 200px; }
+
+/* who, contact and what I do have to fit on the first phone screen */
+@media (max-width: 560px) {
+  .about .lead { font-size: 15.5px; line-height: 1.5; margin-top: 10px; }
+  .about .btns { margin: 16px 0; flex-wrap: nowrap; }
+  .about .btns .btn { flex: 1 1 auto; padding: 11px 8px; text-align: center; white-space: nowrap; }
+  .about .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .draw { padding: 8px; }
+  .draw svg { max-width: 110px; }
+  .card > div:last-child { padding: 9px 12px 11px; }
+  .card h3 { font-size: 16.5px; margin-bottom: 2px; }
+  .card p { font-size: 13px; line-height: 1.35; }
+}

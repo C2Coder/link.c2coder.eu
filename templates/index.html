@@ -1,129 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-{% include "_seo.html" %}
+<title>{{ s.title }}</title>
+<meta name="description" content="{{ s.description | e }}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{{ base }}{{ paths[lang] }}">
+<link rel="alternate" hreflang="cs" href="{{ base }}{{ paths.cs }}">
+<link rel="alternate" hreflang="en" href="{{ base }}{{ paths.en }}">
+<link rel="alternate" hreflang="x-default" href="{{ base }}{{ paths.en }}">
+<meta property="og:site_name" content="C2Coder">
+<meta property="og:title" content="{{ s.title | e }}">
+<meta property="og:description" content="{{ s.description | e }}">
+<meta property="og:url" content="{{ base }}{{ paths[lang] }}">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="{{ 'cs_CZ' if lang == 'cs' else 'en_US' }}">
+<meta property="og:image" content="{{ base }}/assets/favicon.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{{ jsonld }}</script>
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
-<meta name="theme-color" content="#f2f4f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1113" media="(prefers-color-scheme: dark)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css">
-<script>
-  (function () {
-    var savedTheme = localStorage.getItem("theme");
-    var theme = savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    document.documentElement.setAttribute("data-theme", theme);
-    var tab = window.location.hash === "#photo" ? "photo" : "main";
-    document.documentElement.setAttribute("data-tab", tab);
-  })();
+<meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+{% if lang == "cs" %}<script>
+  // a scanned QR code always opens "/", people without Czech or Slovak get English
+  if (!localStorage.getItem("lang") && !/^(cs|sk)/i.test(navigator.language)) location.replace("/en/");
 </script>
+{% endif %}<link rel="stylesheet" href="/assets/c2/c2.css?v={{ v }}">
+<link rel="stylesheet" href="/assets/site.css?v={{ v }}">
+<script src="/assets/c2/c2.js?v={{ v }}"></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="wrap masthead-row">
-      <a href="/" class="wordmark">{{ site.title }}<span class="wordmark-dot">.</span></a>
-      <div class="masthead-controls">
-        <button class="ctrl-btn" id="themeToggle" type="button" aria-label="Toggle theme">DARK</button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <div class="wrap">
-      <section class="links-head">
-        <p class="tag-label">{{ site.eyebrow }}</p>
-        <h1 class="wordmark-lg">{{ site.title }}<span class="wordmark-dot">.</span></h1>
-      </section>
-
-      <nav class="tab-switch" id="tabSwitch">
-        {% for tab in tabs %}
-        <button class="tab-btn" type="button" data-tab-id="{{ tab.id }}">
-          <span class="nav-index">{{ "%02d"|format(loop.index) }}</span>{{ tab.label }}
-        </button>
-        {% endfor %}
-      </nav>
-
-      {% for tab in tabs %}
-      <section class="link-list" data-tab-panel="{{ tab.id }}">
-        {% for link in tab.links %}
-        <a class="link-row" href="{{ link.url }}"{% if link.url.startswith('http') %} target="_blank" rel="noopener"{% endif %}>
-          <span class="link-row-icon">{{ icons[link.icon] | safe }}</span>
-          <span class="link-row-body">
-            <span class="link-row-label">{{ link.label }}</span>
-            <span class="link-row-sub">{{ link.sublabel }}</span>
-          </span>
-          <span class="link-row-arrow">&#8594;</span>
-        </a>
-        {% endfor %}
-      </section>
-      {% endfor %}
-    </div>
-  </main>
-
-  <footer class="colophon">
-    <div class="wrap colophon-row">
-      <p class="quote">"{{ shared.footer.quote }}"</p>
-      <p class="meta"><a href="https://photo.c2coder.eu">C2Coder photography</a> · <a href="https://qr.c2coder.eu">QR code generator</a></p>
-      <p class="meta">© <span id="year"></span> <a href="{{ shared.contact.github }}" target="_blank" rel="noopener">{{ site.title }}</a> <button type="button" class="cookies-btn" id="cookies">Cookies</button></p>
-    </div>
-  </footer>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    function currentTheme() { return document.documentElement.getAttribute("data-theme"); }
-    function paintThemeButton() {
-      document.getElementById("themeToggle").textContent = currentTheme() === "dark" ? "LIGHT" : "DARK";
-    }
-    paintThemeButton();
-    document.getElementById("themeToggle").addEventListener("click", function () {
-      var next = currentTheme() === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("theme", next);
-      paintThemeButton();
-    });
-
-    var panels = document.querySelectorAll("[data-tab-panel]");
-    var buttons = document.querySelectorAll("#tabSwitch .tab-btn");
-
-    function applyTab(id) {
-      document.documentElement.setAttribute("data-tab", id);
-      panels.forEach(function (panel) {
-        panel.hidden = panel.getAttribute("data-tab-panel") !== id;
-      });
-      buttons.forEach(function (btn) {
-        btn.classList.toggle("is-active", btn.getAttribute("data-tab-id") === id);
-      });
-    }
-
-    function tabFromHash() {
-      return window.location.hash === "#photo" ? "photo" : "main";
-    }
-
-    applyTab(tabFromHash());
-
-    buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var id = btn.getAttribute("data-tab-id");
-        window.location.hash = id === "photo" ? "photo" : "";
-        applyTab(id);
-      });
-    });
-
-    window.addEventListener("hashchange", function () {
-      applyTab(tabFromHash());
-    });
-  </script>
-  <div class="consent" id="consent" hidden>
-    <span>Analytics cookies help me see how the site is used.</span>
-    <button type="button" class="ctrl-btn" id="consent_no">Decline</button>
-    <button type="button" class="ctrl-btn ctrl-btn-accent" id="consent_yes">Accept</button>
+<header class="bar">
+  <span class="crumb"><a href="{{ paths[lang] }}">link<i>.</i>c2coder.eu</a></span>
+  <div class="side">
+    <span class="lang">{% for l, label in [("cs", "CZ"), ("en", "EN")] %}<a class="lnk{{ ' on' if l == lang }}" href="{{ paths[l] }}" hreflang="{{ l }}" lang="{{ l }}" onclick="localStorage.setItem('lang', '{{ l }}')">{{ label }}</a>{% endfor %}</span>
+    <button type="button" class="theme" id="theme" title="{{ s.theme }}" aria-label="{{ s.theme }}">
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      <svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+    </button>
   </div>
-
-  <script src="/assets/js/analytics.js"></script>
+</header>
+<main>
+<div class="wrap about">
+  <h1>{{ s.h1 }}</h1>
+  <p class="lead">{{ s.lead }}</p>
+  <div class="btns">
+    <a class="btn primary" href="{{ s.contact.url }}">{{ s.contact.label }}</a>
+    {% for l in links %}<a class="btn" href="{{ l.url }}">{{ l.label }}</a>
+    {% endfor %}
+  </div>
+  <div class="cards">
+    {% for c in s.cards %}<a class="card" href="{{ c.url }}"><div class="draw">{% include "drawings/" ~ c.icon ~ ".svg" %}</div><div><h3>{{ c.title }}</h3><p>{{ c.text }}</p></div></a>
+    {% endfor %}
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <span><a href="{{ s.home.url }}">{{ s.home.label }}</a></span>
+  <button type="button" class="lnk" id="cookies">Cookies</button>
+</footer>
+<div class="consent" id="consent" hidden>
+  <span>{{ s.consent }}</span>
+  <button type="button" class="btn" id="consent_no">{{ s.decline }}</button>
+  <button type="button" class="btn primary" id="consent_yes">{{ s.accept }}</button>
+</div>
+<script src="/assets/js/analytics.js?v={{ v }}"></script>
 </body>
 </html>

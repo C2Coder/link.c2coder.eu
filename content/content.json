@@ -1,0 +1,46 @@
+{
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/C2Coder" },
+    { "label": "Instagram", "url": "https://instagram.com/photo.c2c" }
+  ],
+  "cs": {
+    "title": "C2Coder - kdo jsem a co dělám",
+    "description": "Student z Česka. Programuju, stavím weby, navrhuju elektroniku i mechaniku a fotím akce. Všechny odkazy na jednom místě.",
+    "h1": "Ahoj, jsem C2Coder.",
+    "lead": "Student z Česka. Stavím věci od začátku do konce: kód, web, plošný spoj i díly, které to drží pohromadě. A k tomu fotím.",
+    "contact": { "label": "Napiš mi", "url": "https://c2coder.eu/#contact" },
+    "home": { "label": "Všechno, co jsem postavil", "url": "https://c2coder.eu/projekty/" },
+    "theme": "Světlý / tmavý režim",
+    "consent": "Analytické cookies mi pomáhají vidět, jak se web používá.",
+    "decline": "Odmítnout",
+    "accept": "Přijmout",
+    "cards": [
+      { "icon": "software", "title": "Software", "text": "Python, C++, JavaScript, Linux", "url": "https://c2coder.eu/software/" },
+      { "icon": "web", "title": "Weby", "text": "Od návrhu po vlastní server", "url": "https://c2coder.eu/web/" },
+      { "icon": "electronics", "title": "Elektronika", "text": "Desky v KiCadu, ESP32, STM32", "url": "https://c2coder.eu/elektronika/" },
+      { "icon": "mechanical", "title": "Mechanika", "text": "Onshape a 3D tisk", "url": "https://c2coder.eu/mechanika/" },
+      { "icon": "photo", "title": "Fotky", "text": "Akce, workshopy, závody", "url": "https://photo.c2coder.eu/" },
+      { "icon": "tools", "title": "Nástroje", "text": "Kalkulačky a QR kódy zdarma", "url": "https://tools.c2coder.eu/cs/" }
+    ]
+  },
+  "en": {
+    "title": "C2Coder - who I am and what I do",
+    "description": "Student from Czechia. I write software, build websites, design electronics and mechanical parts, and photograph events. All my links in one place.",
+    "h1": "Hi, I'm C2Coder.",
+    "lead": "Student from Czechia. I build things from start to finish: the code, the website, the circuit board and the parts that hold it together. And I take photos.",
+    "contact": { "label": "Contact me", "url": "https://c2coder.eu/en/#contact" },
+    "home": { "label": "Everything I built", "url": "https://c2coder.eu/en/projects/" },
+    "theme": "Light / dark theme",
+    "consent": "Analytics cookies help me see how the site is used.",
+    "decline": "Decline",
+    "accept": "Accept",
+    "cards": [
+      { "icon": "software", "title": "Software", "text": "Python, C++, JavaScript, Linux", "url": "https://c2coder.eu/en/software/" },
+      { "icon": "web", "title": "Websites", "text": "From design to my own server", "url": "https://c2coder.eu/en/web/" },
+      { "icon": "electronics", "title": "Electronics", "text": "KiCad boards, ESP32, STM32", "url": "https://c2coder.eu/en/electronics/" },
+      { "icon": "mechanical", "title": "Mechanical", "text": "Onshape and 3D printing", "url": "https://c2coder.eu/en/mechanical/" },
+      { "icon": "photo", "title": "Photos", "text": "Events, workshops, races", "url": "https://photo.c2coder.eu/" },
+      { "icon": "tools", "title": "Tools", "text": "Free calculators and QR codes", "url": "https://tools.c2coder.eu/en/" }
+    ]
+  }
+}
