@@ -25,6 +25,7 @@ def build() -> None:
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(ROOT / "assets", DIST / "assets")
+    shutil.copy(ROOT / "assets" / "icons" / "favicon.ico", DIST / "favicon.ico")
     shutil.copy2(ROOT / "CNAME", DIST / "CNAME")
 
     data = json.loads((ROOT / "content" / "content.json").read_text(encoding="utf-8"))
@@ -45,7 +46,7 @@ def build() -> None:
                 "name": "C2Coder",
                 "url": "https://c2coder.eu/",
                 "description": s["description"],
-                "image": base + "/assets/favicon.png",
+                "image": base + "/assets/icons/icon-512.png",
                 "sameAs": ["https://c2coder.eu/", "https://photo.c2coder.eu/"] + [l["url"] for l in data["links"]],
             },
         }
